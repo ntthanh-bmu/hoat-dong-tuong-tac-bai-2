@@ -134,6 +134,22 @@ h3.round-title:first-of-type{margin-top:4px}
 .feedback p{margin:0}
 .feedback p+p{margin-top:6px}
 
+/* ---------- Hint box & retry reminder (attempt-1 feedback) ---------- */
+.hint-box{display:none;background:var(--no2-soft);border:1.5px solid var(--no2);border-radius:var(--radius);padding:12px 14px;margin-top:14px;font-size:14.5px}
+.hint-box.show{display:block}
+.hint-box .hb-title{font-weight:700;color:var(--warn);margin:0 0 6px}
+.hint-box ul{margin:6px 0 0;padding-left:20px}
+.hint-box li+li{margin-top:4px}
+.retry-reminder{display:none;background:var(--blood-soft);border:1.5px solid var(--blood);border-radius:var(--radius);padding:12px 14px;margin-top:10px;font-size:14.5px;font-weight:600}
+.retry-reminder.show{display:block}
+.retry-reminder p{margin:0}
+.model-box{display:none;background:var(--ok-soft);border:1.5px solid var(--ok);border-radius:var(--radius);padding:12px 14px;margin-top:14px;font-size:14.5px}
+.model-box.show{display:block}
+.model-box .mb-title{font-weight:700;color:var(--ok);margin:0 0 6px}
+.model-box ul{margin:6px 0 0;padding-left:20px}
+.model-box p{margin:0}
+.model-box p+p{margin-top:6px}
+
 /* ---------- HĐ2 ordering ---------- */
 .order-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .order-item{
@@ -264,7 +280,7 @@ textarea{
     <h2><span class="tag">Hoạt động 1</span><span id="hd1-title">Nối mẫu thử và chất độc với phương pháp phân lập</span></h2>
     <div class="de-bai">
       <p class="db-label">Đề bài</p>
-      <p>Nối mỗi chất độc với đúng phương pháp phân lập (Phần A), rồi nối mỗi mẫu thử với đúng cách lấy mẫu (Phần B).</p>
+      <p>Hãy nối mỗi chất độc với đúng phương pháp phân lập (Phần A), rồi nối mỗi mẫu thử với đúng cách lấy mẫu (Phần B).</p>
     </div>
     <p class="lo-line">Chạm (hoặc nhấp) vào một thẻ để chọn, rồi chạm vào ngăn đích để đặt thẻ vào. Chạm lại vào thẻ đã đặt để lấy ra. Bấm Kiểm tra — thẻ đúng sẽ khóa lại, thẻ sai quay về ngân hàng thẻ để bạn xếp lại.</p>
     <p class="score-line" id="hd1-score" aria-live="polite">Đã đúng 0/12</p>
@@ -276,7 +292,7 @@ textarea{
       <div class="chips" id="chips-a"></div>
     </div>
     <div class="zones" id="zones-a"></div>
-    <p class="round-note" style="margin-top:10px">Mẹo: nhớ 4 nhóm trong mục 2.4 — chất dễ bay hơi thì cất; barbituric/salicylat/glycosid thì chiết ở pH acid; alkaloid/phenothiazin/amphetamin thì chiết ở pH kiềm; thuốc bảo vệ thực vật thì dùng sắc ký.</p>
+    <p class="round-note" style="margin-top:10px">Mẹo: nhớ 4 nhóm — chất dễ bay hơi thì cất; barbituric/salicylat/glycosid thì chiết ở pH acid; alkaloid/phenothiazin/amphetamin thì chiết ở pH kiềm; thuốc bảo vệ thực vật thì dùng sắc ký.</p>
     <div class="btn-row">
       <button type="button" class="btn" id="check-a">Kiểm tra phần A</button>
       <button type="button" class="btn secondary" id="reset-a">Làm lại phần A</button>
@@ -303,7 +319,7 @@ textarea{
     <h2><span class="tag">Hoạt động 2</span><span id="hd2-title">Vẽ lại “hành trình của một mẫu thử”</span></h2>
     <div class="de-bai">
       <p class="db-label">Đề bài</p>
-      <p>Sắp xếp 5 bước dưới đây theo đúng trình tự phân tích một mẫu thử — từ lúc lấy mẫu đến lúc định danh chất độc.</p>
+      <p>Hãy sắp xếp 5 bước dưới đây theo đúng trình tự phân tích một mẫu thử — từ lúc lấy mẫu đến lúc định danh chất độc.</p>
     </div>
     <p class="lo-line">Kéo thẻ để đổi thứ tự, hoặc dùng nút ▲ ▼ ở mỗi thẻ trên điện thoại.</p>
     <ol class="order-list" id="order-list"></ol>
@@ -327,9 +343,9 @@ textarea{
     <h2><span class="tag">Hoạt động 3</span><span id="hd3-title">Ca trực phòng xét nghiệm</span></h2>
     <div class="de-bai">
       <p class="db-label">Đề bài</p>
-      <p>Bạn là dược sĩ phòng xét nghiệm. Phòng cấp cứu gửi xuống 3 mẫu thử cùng lúc — hãy trả lời 3 quyết định trước khi bắt đầu phân tích.</p>
+      <p>Hãy chọn một phương án cho mỗi quyết định trước khi bắt đầu phân tích. Bạn là dược sĩ phòng xét nghiệm; Phòng cấp cứu gửi xuống 3 mẫu thử cùng lúc.</p>
     </div>
-    <p class="lo-line">Chọn một phương án cho mỗi quyết định rồi viết 1–2 câu giải thích. Chọn sai được thử lại; sau lần sai thứ nhất sẽ hiện gợi ý. Khi chọn đúng, đáp án gợi ý đầy đủ hiện ra để đối chiếu với phần giải thích của bạn. Tình huống là giả định, không phải ca bệnh thật.</p>
+    <p class="lo-line">Chọn một phương án cho mỗi quyết định rồi viết 1–2 câu giải thích. Chọn sai lần đầu sẽ hiện gợi ý ôn tập và nhắc bạn chỉ còn 1 lần làm lại; chọn sai lần thứ hai sẽ hiện đáp án gợi ý đầy đủ. Khi làm xong cả 3 quyết định, đáp án gợi ý đầy đủ hiện ra để đối chiếu với phần giải thích của bạn. Tình huống là giả định, không phải ca bệnh thật.</p>
     <div id="cases"></div>
     <p class="criteria">Tiêu chí chấm phần giải thích viết tay: đúng quyết định (50%), đúng căn cứ từ bài giảng (30%), diễn đạt rõ ràng (20%).</p>
   </section>
@@ -342,6 +358,15 @@ textarea{
 "use strict";
 function $(id){return document.getElementById(id);}
 function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+/* ---------- Attempt-1 feedback: hints + reminder, never the model answer ---------- */
+var REMINDER_TT="Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành hoạt động này, vì vậy hãy tập trung làm bài.";
+function hintListHTML(hints){
+  var h='<div class="hint-box show"><p class="hb-title">Gợi ý ôn tập</p><ul>';
+  hints.forEach(function(t){h+='<li>'+t+'</li>';});
+  h+='</ul></div><div class="retry-reminder show"><p>'+REMINDER_TT+'</p></div>';
+  return h;
+}
 
 /* ================= HĐ1 ================= */
 var ZONE_COLORS={cat:"#14524B",acid:"#B97A12",kiem:"#2F5D8A",sacky:"#2E7D32",nt:"#14524B",dd:"#B97A12",mau:"#8A2F5D",co:"#2F5D8A"};
@@ -363,8 +388,24 @@ var ROUNDS={
       {id:"a7",zone:"kiem",text:"Amphetamin"},
       {id:"a8",zone:"sacky",text:"Thuốc diệt cỏ"}
     ],
-    goodText:"Đúng 8/8. Cặp dễ nhầm nhất là barbiturat (pH acid) với opioid/alkaloid (pH kiềm) — phenobarbital chiết ở pH acid, morphin chiết ở pH kiềm (mục 2.4.2).",
-    badHint:"Xem lại mục 2.4 — phân loại chất độc hữu cơ theo phương pháp phân lập.",
+    goodText:"Đúng 8/8. Cặp dễ nhầm nhất là barbiturat (pH acid) với opioid/alkaloid (pH kiềm) — phenobarbital chiết ở pH acid, morphin chiết ở pH kiềm.",
+    hints:{
+      a1:"Ôn lại cách phân lập ethanol và các chất độc dễ bay hơi.",
+      a2:"Ôn lại cách phân lập phenobarbital và nhóm barbiturat.",
+      a3:"Ôn lại cách phân lập morphin và nhóm opioid.",
+      a4:"Ôn lại cách phân lập thuốc trừ sâu.",
+      a5:"Ôn lại cách phân lập cyanid và các chất độc dễ bay hơi.",
+      a6:"Ôn lại cách phân lập acid salicylic và nhóm salicylat.",
+      a7:"Ôn lại cách phân lập amphetamin.",
+      a8:"Ôn lại cách phân lập thuốc diệt cỏ."
+    },
+    generalHints:[
+      "Ôn lại cách phân lập các chất độc dễ bay hơi.",
+      "Ôn lại cách phân lập nhóm barbiturat và nhóm salicylat.",
+      "Ôn lại cách phân lập nhóm opioid, alkaloid và amphetamin.",
+      "Ôn lại cách phân lập thuốc bảo vệ thực vật."
+    ],
+    trapNote:"",
     total:8
   },
   b:{
@@ -382,8 +423,22 @@ var ROUNDS={
       {id:"bx1",zone:null,text:"Khoảng 50 ml (người lớn), thêm chất bảo quản"},
       {id:"bx2",zone:null,text:"Lấy ở phần sau của dịch rửa dạ dày"}
     ],
-    goodText:"Đúng 4/4. Mẫu nước tiểu không thêm chất bảo quản; dịch dạ dày lấy ở phần đầu, không lấy ở phần sau (mục 2.2).",
-    badHint:"Xem lại mục 2.2 — lấy và bảo quản mẫu.",
+    goodText:"Đúng 4/4. Mẫu nước tiểu không thêm chất bảo quản; dịch dạ dày lấy ở phần đầu, không lấy ở phần sau.",
+    hints:{
+      b1:"Ôn lại cách lấy mẫu nước tiểu và thể tích mẫu.",
+      b2:"Ôn lại cách lấy mẫu dịch dạ dày — lấy ở phần nào của dịch rửa.",
+      b3:"Ôn lại cách lấy mẫu máu và ống đựng mẫu máu.",
+      b4:"Ôn lại cách lấy mẫu máu khi nghi ngờ ngộ độc CO.",
+      bx1:"Ôn lại cách bảo quản mẫu nước tiểu — có thêm chất bảo quản hay không.",
+      bx2:"Ôn lại cách lấy mẫu dịch dạ dày — lấy ở phần nào của dịch rửa."
+    },
+    generalHints:[
+      "Ôn lại cách lấy mẫu nước tiểu và thể tích mẫu.",
+      "Ôn lại cách lấy mẫu dịch dạ dày — lấy ở phần nào của dịch rửa.",
+      "Ôn lại cách lấy mẫu máu và ống đựng mẫu máu.",
+      "Ôn lại cách lấy mẫu máu khi nghi ngờ ngộ độc CO."
+    ],
+    trapNote:"Hai thẻ gây nhiễu không thuộc ngăn nào: “Khoảng 50 ml (người lớn), thêm chất bảo quản” và “Lấy ở phần sau của dịch rửa dạ dày”.",
     total:4
   }
 };
@@ -498,13 +553,33 @@ document.addEventListener("drop",function(e){
   clearSelection();
 });
 
+/* Attempt counters (per part): attempt 1 shows hints only; the model answer
+   (full correct mapping) appears only on a fully correct attempt 1 or on attempt 2. */
+var hd1Attempts={a:0,b:0};
+var hd1Resets={a:0,b:0};
+
+function modelHTMLForRound(key){
+  var cfg=ROUNDS[key];
+  var html='<div class="model-box show"><p class="mb-title">Đáp án đúng</p><ul>';
+  cfg.zones.forEach(function(z){
+    var names=cfg.chips.filter(function(c){return c.zone===z.id;}).map(function(c){return c.text;});
+    html+='<li><strong>'+z.label+':</strong> '+names.join("; ")+'</li>';
+  });
+  html+='</ul>';
+  if(cfg.trapNote)html+='<p>'+cfg.trapNote+'</p>';
+  html+='<p>'+cfg.goodText+'</p></div>';
+  return html;
+}
+
 function checkRound(key){
   var cfg=ROUNDS[key];
+  var placedAny=false;
   var wrong=[];
   cfg.chips.forEach(function(c){
     var chip=$("chip-"+c.id);
     if(!chip||chip.classList.contains("locked"))return;
     var zoneEl=chip.closest(".zone");
+    if(zoneEl)placedAny=true;
     if(c.zone&&zoneEl&&zoneEl.dataset.zone===c.zone){
       chip.classList.add("locked");chip.classList.remove("wrong");chip.draggable=false;
       hd1Correct[key]++;
@@ -513,24 +588,46 @@ function checkRound(key){
     }
   });
   updateHd1Score();
+  if(!placedAny&&hd1Correct[key]<cfg.total){
+    showFeedback("fb-"+key,false,"<p>Hãy đặt các thẻ vào ngăn trước khi kiểm tra.</p>");
+    refreshZoneHints(key);
+    return;
+  }
+  hd1Attempts[key]++;
   if(hd1Correct[key]>=cfg.total){
-    showFeedback("fb-"+key,true,"<p>"+cfg.goodText+"</p>");
+    showFeedback("fb-"+key,true,modelHTMLForRound(key));
+    $("check-"+key).disabled=true;$("reset-"+key).disabled=true;
+  }else if(hd1Attempts[key]>=2){
+    wrong.forEach(function(chip){
+      chip.classList.add("wrong");
+      var pool=$("chips-"+key);
+      setTimeout(function(){if(!chip.isConnected)return;chip.classList.remove("wrong");placeChip(chip,pool);},650);
+    });
+    showFeedback("fb-"+key,false,"<p>Đã hết 2 lần làm bài ở phần này. Đối chiếu đáp án đúng dưới đây rồi đọc kỹ lý thuyết trước khi làm tiếp.</p>"+modelHTMLForRound(key));
+    $("check-"+key).disabled=true;$("reset-"+key).disabled=true;
   }else if(wrong.length){
     wrong.forEach(function(chip){
       chip.classList.add("wrong");
       var pool=$("chips-"+key);
-      setTimeout(function(){chip.classList.remove("wrong");placeChip(chip,pool);},650);
+      setTimeout(function(){if(!chip.isConnected)return;chip.classList.remove("wrong");placeChip(chip,pool);},650);
     });
-    showFeedback("fb-"+key,false,"<p>Chưa đúng hết — các thẻ tô đỏ đã được trả về ngân hàng thẻ để thử lại. Gợi ý: "+cfg.badHint+"</p>");
+    var hints=wrong.map(function(chip){return cfg.hints[chip.dataset.chip];});
+    showFeedback("fb-"+key,false,"<p>Chưa đúng hết — các thẻ tô đỏ đã được trả về ngân hàng thẻ để thử lại.</p>"+hintListHTML(hints));
   }else{
-    showFeedback("fb-"+key,false,"<p>Hãy đặt các thẻ vào ngăn trước khi kiểm tra. Gợi ý: "+cfg.badHint+"</p>");
+    showFeedback("fb-"+key,false,"<p>Chưa đúng hết — các thẻ đã đúng được khóa lại, hãy đặt tiếp các thẻ còn lại.</p>"+hintListHTML(cfg.generalHints));
   }
   refreshZoneHints(key);
 }
 $("check-a").addEventListener("click",function(){checkRound("a");});
 $("check-b").addEventListener("click",function(){checkRound("b");});
-$("reset-a").addEventListener("click",function(){buildRound("a");});
-$("reset-b").addEventListener("click",function(){buildRound("b");});
+$("reset-a").addEventListener("click",function(){
+  if(hd1Resets.a>=1||hd1Attempts.a>=2)return;
+  hd1Resets.a++;$("reset-a").disabled=true;buildRound("a");
+});
+$("reset-b").addEventListener("click",function(){
+  if(hd1Resets.b>=1||hd1Attempts.b>=2)return;
+  hd1Resets.b++;$("reset-b").disabled=true;buildRound("b");
+});
 buildRound("a");buildRound("b");
 
 /* ================= HĐ2 ================= */
@@ -544,6 +641,21 @@ var ORDER_ITEMS=[
 var orderState=[];   /* array of pos values in display order */
 var lockedPos={};    /* display index -> true */
 var INITIAL_ORDER=[3,1,5,2,4];
+var orderAttempts=0;
+var orderResets=0;
+var ORDER_HINTS={
+  1:"Ôn lại thời điểm lấy mẫu — lấy càng sớm càng tốt, đặc biệt trước khi bệnh nhân sử dụng thuốc điều trị.",
+  2:"Ôn lại cách xử lý sơ bộ mẫu trước khi phân tích.",
+  3:"Ôn lại cách chiết xuất chất độc và tỉ lệ dung môi chiết.",
+  4:"Ôn lại cách phân tách chất độc bằng sắc ký.",
+  5:"Ôn lại cách định danh chất độc bằng phổ nghiệm."
+};
+function modelOrderHTML(){
+  var h='<div class="model-box show"><p class="mb-title">Trình tự đúng</p><ol style="margin:6px 0 0;padding-left:22px">';
+  ORDER_ITEMS.forEach(function(it){h+='<li>'+it.text+'</li>';});
+  h+='</ol><p>Ba bước cốt lõi của quá trình phân tích là chiết xuất → phân tách bằng sắc ký → định danh bằng phổ nghiệm; lấy mẫu và xử lý sơ bộ là hai khâu chuẩn bị đứng trước ba bước này.</p></div>';
+  return h;
+}
 
 function renderOrder(){
   var list=$("order-list");list.innerHTML="";
@@ -624,10 +736,10 @@ $("order-list").addEventListener("drop",function(e){
 $("order-list").addEventListener("dragend",function(){dragIdx=null;renderOrder();});
 
 $("check-order").addEventListener("click",function(){
-  var firstWrong=-1,correctCount=0;
+  var firstWrong=-1,correctCount=0,wrongSteps=[];
   orderState.forEach(function(posVal,idx){
     if(posVal===idx+1){lockedPos[idx]=true;correctCount++;}
-    else if(firstWrong===-1){firstWrong=idx;}
+    else{if(firstWrong===-1){firstWrong=idx;}wrongSteps.push(posVal);}
   });
   renderOrder();
   document.querySelectorAll(".order-item").forEach(function(li){
@@ -635,14 +747,26 @@ $("check-order").addEventListener("click",function(){
     if(!lockedPos[idx])li.classList.add("misplaced");
   });
   if(correctCount===5){
-    showFeedback("fb-order",true,"<p>Đúng 5/5. Ba bước cốt lõi của quá trình phân tích là chiết xuất → phân tách bằng sắc ký → định danh bằng phổ nghiệm (mục 2.1); lấy mẫu và xử lý sơ bộ là hai khâu chuẩn bị đứng trước ba bước này.</p>");
+    showFeedback("fb-order",true,"<p>Đúng 5/5. Ba bước cốt lõi của quá trình phân tích là chiết xuất → phân tách bằng sắc ký → định danh bằng phổ nghiệm; lấy mẫu và xử lý sơ bộ là hai khâu chuẩn bị đứng trước ba bước này.</p>");
     buildDiagram();
     $("diagram-box").classList.add("show");
+    $("check-order").disabled=true;$("reset-order").disabled=true;
   }else{
-    showFeedback("fb-order",false,"<p>Chưa đúng hết: vị trí đầu tiên bị sai thứ tự là vị trí "+(firstWrong+1)+". Các vị trí đã đúng được khóa lại. Gợi ý: Xem lại mục 2.1 — quy trình chung phân tích chất độc.</p>");
+    orderAttempts++;
+    if(orderAttempts>=2){
+      showFeedback("fb-order",false,"<p>Đã hết 2 lần làm bài. Đối chiếu trình tự đúng và sơ đồ dưới đây rồi đọc kỹ lý thuyết trước khi làm tiếp.</p>"+modelOrderHTML());
+      buildDiagram();
+      $("diagram-box").classList.add("show");
+      $("check-order").disabled=true;$("reset-order").disabled=true;
+    }else{
+      var hints=wrongSteps.map(function(p){return ORDER_HINTS[p];});
+      showFeedback("fb-order",false,"<p>Chưa đúng hết: vị trí đầu tiên bị sai thứ tự là vị trí "+(firstWrong+1)+". Các vị trí đã đúng được khóa lại.</p>"+hintListHTML(hints));
+    }
   }
 });
 $("reset-order").addEventListener("click",function(){
+  if(orderResets>=1||orderAttempts>=2)return;
+  orderResets++;$("reset-order").disabled=true;
   orderState=INITIAL_ORDER.slice();lockedPos={};
   hideFeedback("fb-order");
   $("diagram-box").classList.remove("show");
@@ -702,8 +826,8 @@ var CASES=[
           "Mẫu nước tiểu, lấy sau khi bệnh nhân đã dùng thuốc điều trị."
         ],
         correct:0,
-        hint:"Gợi ý: nghĩ về mẫu nào có thể tích lớn, nồng độ chất độc cao và có chất chuyển hóa giúp định danh (mục 2.2 — lấy mẫu).",
-        answer:"Mẫu nước tiểu có thể tích lớn, nồng độ chất độc cao hơn trong máu, chất chuyển hóa hiện diện giúp định danh chất độc; phải lấy càng sớm càng tốt, đặc biệt trước khi bệnh nhân sử dụng thuốc điều trị. Dịch dạ dày nên lấy ở phần đầu và thường không có chất chuyển hóa; máu toàn phần chỉ phù hợp khi chất độc là CO, cyanid (mục 2.2)."
+        hint:"Gợi ý: nghĩ về mẫu nào có thể tích lớn, nồng độ chất độc cao và có chất chuyển hóa giúp định danh.",
+        answer:"Mẫu nước tiểu có thể tích lớn, nồng độ chất độc cao hơn trong máu, chất chuyển hóa hiện diện giúp định danh chất độc; phải lấy càng sớm càng tốt, đặc biệt trước khi bệnh nhân sử dụng thuốc điều trị. Dịch dạ dày nên lấy ở phần đầu và thường không có chất chuyển hóa; máu toàn phần chỉ phù hợp khi chất độc là CO, cyanid."
       },
       {
         title:"Quyết định 2 — Chọn phương pháp vô cơ hóa",
@@ -715,8 +839,8 @@ var CASES=[
           "Vô cơ hóa bằng H2SO4 và NH4NO3."
         ],
         correct:0,
-        hint:"Gợi ý: phương pháp nào oxy hóa gần như hoàn toàn chất hữu cơ (99%) và nhanh hơn sulfonitric 2,5–3 lần (mục 2.3.1.2)?",
-        answer:"Hỗn hợp H2SO4, HNO3 và HClO4 oxy hóa gần như hoàn toàn chất hữu cơ (99%), tốn ít tác nhân oxy hóa, rút ngắn 2,5–3 lần thời gian so với phương pháp sulfonitric; nhược điểm là làm mất một lượng lớn thủy ngân. Phương án C chính là phương pháp sulfonitric (đối tượng so sánh); B thời gian lâu, vô cơ hóa không hoàn toàn, gây mất As, Hg, Pb, Cu (mục 2.3.1.2)."
+        hint:"Gợi ý: phương pháp nào oxy hóa gần như hoàn toàn chất hữu cơ (99%) và nhanh hơn phương pháp sulfonitric 2,5–3 lần?",
+        answer:"Hỗn hợp H2SO4, HNO3 và HClO4 oxy hóa gần như hoàn toàn chất hữu cơ (99%), tốn ít tác nhân oxy hóa, rút ngắn 2,5–3 lần thời gian so với phương pháp sulfonitric; nhược điểm là làm mất một lượng lớn thủy ngân. Phương án C chính là phương pháp sulfonitric (đối tượng so sánh); B thời gian lâu, vô cơ hóa không hoàn toàn, gây mất As, Hg, Pb, Cu."
       },
       {
         title:"Quyết định 3 — Chọn phương pháp chiết",
@@ -728,13 +852,27 @@ var CASES=[
           "Vô cơ hóa khô bằng cách đốt với hỗn hợp Na2CO3 và NaNO3."
         ],
         correct:0,
-        hint:"Gợi ý: morphin thuộc nhóm opioid — chiết ở pH nào, dùng dung môi nào (mục 2.4.2)?",
-        answer:"Morphin thuộc nhóm opioid, chiết bằng dung môi hữu cơ kém phân cực ở pH kiềm. Eter và eter dầu hỏa ít tạo nhũ với nước, dễ bay hơi, không làm hư hoạt chất; nhược điểm là dễ gây cháy và nổ. Phương án B sai về pH (barbiturat/salicylat mới chiết ở pH acid); C và D là phương pháp phân lập khác, không phải chiết morphin (mục 2.4.2)."
+        hint:"Gợi ý: morphin thuộc nhóm opioid — chiết ở pH nào, dùng dung môi nào?",
+        answer:"Morphin thuộc nhóm opioid, chiết bằng dung môi hữu cơ kém phân cực ở pH kiềm. Eter và eter dầu hỏa ít tạo nhũ với nước, dễ bay hơi, không làm hư hoạt chất; nhược điểm là dễ gây cháy và nổ. Phương án B sai về pH (barbiturat/salicylat mới chiết ở pH acid); C và D là phương pháp phân lập khác, không phải chiết morphin."
       }
     ]
   }
 ];
 var caseDone={case1:0};
+var caseResets={case1:0};
+var caseFailed={case1:false}; /* any decision failed attempt 2 -> no fresh-attempt restart */
+
+/* Strict pattern: a decision's model answer appears only after its own
+   attempt 2, or once the whole case is resolved (all 3 decisions solved).
+   A correct first pick marks the option and updates the score, but the
+   explanation stays hidden while the case is still in attempt 1. */
+function maybeRevealCaseAnswers(caseEl){
+  var decs=caseEl.querySelectorAll(".decision");
+  var allSolved=true;
+  decs.forEach(function(d){if(d.dataset.solved!=="1")allSolved=false;});
+  if(!allSolved)return;
+  decs.forEach(function(d){d.querySelector(".answer-box").classList.add("show");});
+}
 
 function renderCases(){
   var wrap=$("cases");wrap.innerHTML="";
@@ -749,6 +887,7 @@ function renderCases(){
       });
       html+='</div>';
       html+='<p class="hint" role="status"></p>';
+      html+='<div class="retry-reminder" data-reminder></div>';
       html+='<label class="explain-label" for="ex-'+cs.id+'-'+di+'">Giải thích của bạn (1–2 câu):</label>';
       html+='<textarea id="ex-'+cs.id+'-'+di+'" placeholder="Viết căn cứ từ bài giảng cho lựa chọn của bạn…"></textarea>';
       html+='<div class="answer-box"><p class="ab-label">Đáp án gợi ý</p><p>'+d.answer+'</p></div>';
@@ -766,11 +905,15 @@ $("cases").addEventListener("click",function(e){
   var resetBtn=e.target.closest?e.target.closest("[data-reset-case]"):null;
   if(resetBtn){
     var cid=resetBtn.dataset.resetCase;
+    if((caseResets[cid]||0)>=1||caseDone[cid]>=3||caseFailed[cid])return;
+    caseResets[cid]=1;resetBtn.disabled=true;
     caseDone[cid]=0;
     var caseEl=$(cid);
     caseEl.querySelectorAll(".decision").forEach(function(dec){
       dec.querySelectorAll(".opt").forEach(function(o){o.classList.remove("wrong","correct");o.disabled=false;});
       dec.querySelector(".hint").className="hint";dec.querySelector(".hint").textContent="";
+      var rem=dec.querySelector("[data-reminder]");
+      if(rem){rem.className="retry-reminder";rem.innerHTML="";}
       dec.querySelector(".answer-box").classList.remove("show");
       dec.dataset.solved="";dec.dataset.fails="0";
       var ta=dec.querySelector("textarea");if(ta)ta.value="";
@@ -790,17 +933,43 @@ $("cases").addEventListener("click",function(e){
     opt.classList.add("correct");opt.classList.remove("wrong");
     dec.querySelectorAll(".opt").forEach(function(o){o.disabled=true;});
     dec.dataset.solved="1";
-    dec.querySelector(".answer-box").classList.add("show");
+    /* Strict pattern: correct on attempt 1 shows marking only — the model
+       answer appears only once the whole case is resolved. */
     dec.querySelector(".hint").className="hint";
+    var remOk=dec.querySelector("[data-reminder]");
+    if(remOk){remOk.className="retry-reminder";remOk.innerHTML="";}
     caseDone[cid]++;
     $("status-"+cid).textContent="Đã đúng "+caseDone[cid]+"/3 quyết định";
+    maybeRevealCaseAnswers(dec.closest(".case"));
+    if(caseDone[cid]>=3){
+      var rb=dec.closest(".case").querySelector("[data-reset-case]");
+      if(rb)rb.disabled=true;
+    }
   }else{
     opt.classList.add("wrong");opt.disabled=true;
     var fails=parseInt(dec.dataset.fails||"0",10)+1;
     dec.dataset.fails=String(fails);
-    if(fails>=1){
-      var hint=dec.querySelector(".hint");
+    var hint=dec.querySelector(".hint");
+    var rem=dec.querySelector("[data-reminder]");
+    if(fails===1){
+      /* Attempt 1: hint + reminder only — the model answer stays hidden. */
       hint.textContent=d.hint;hint.classList.add("show");
+      if(rem){rem.innerHTML="<p>"+REMINDER_TT+"</p>";rem.classList.add("show");}
+    }else{
+      /* Attempt 2: reveal the model answer and lock the decision.
+         A failed attempt 2 also locks the case: no fresh-attempt restart. */
+      hint.className="hint";hint.textContent="";
+      if(rem){rem.className="retry-reminder";rem.innerHTML="";}
+      dec.querySelector(".answer-box").classList.add("show");
+      dec.querySelectorAll(".opt").forEach(function(o){
+        o.disabled=true;
+        if(parseInt(o.dataset.opt,10)===d.correct)o.classList.add("correct");
+      });
+      dec.dataset.solved="1";
+      caseFailed[cid]=true;
+      var rbFail=dec.closest(".case").querySelector("[data-reset-case]");
+      if(rbFail)rbFail.disabled=true;
+      maybeRevealCaseAnswers(dec.closest(".case"));
     }
   }
 });
